@@ -1,0 +1,9 @@
+# 本地与第三方内容，不进仓库
+test-affectui/
+.workbuddy/
+node_modules/
+.DS_Store
+
+# output 里只发布 AUI Kit
+output/*
+!output/ai-ui-kit.html
