@@ -1,0 +1,28 @@
+{
+  "name": "aui-kit",
+  "version": "1.0.0",
+  "description": "AUI Kit — 18 个 AI 对话交互组件（原生 Web Components，零依赖、无构建）",
+  "type": "module",
+  "main": "src/index.js",
+  "module": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./tokens.css": "./src/tokens.css",
+    "./*": "./src/*"
+  },
+  "files": [
+    "src"
+  ],
+  "keywords": [
+    "web-components",
+    "ui-kit",
+    "ai-chat",
+    "design-tokens",
+    "zero-dependency"
+  ],
+  "license": "MIT",
+  "sideEffects": [
+    "*.css",
+    "*.js"
+  ]
+}

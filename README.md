@@ -1,14 +1,22 @@
 # AUI Kit · AI 对话交互组件
 
-18 个 AI 对话场景专用的 Web Components 组件，**单文件、零依赖、无构建**，有完整演示页与 API 文档。面向的不是普通表单，而是一次 AI 任务从**输入 → 过程 → 结果 → 治理**里那些通用组件库不提供的交互元素。
+18 个 AI 对话场景专用的 Web Components 组件，**零依赖、无构建**，有完整演示页与 API 文档。面向的不是普通表单，而是一次 AI 任务从**输入 → 过程 → 结果 → 治理**里那些通用组件库不提供的交互元素。
 
 在线演示：<https://tlyssd.github.io/ai-ui-kit/output/ai-ui-kit.html>
 
 方法论 Skill 站点已独立成站：<https://tlyssd.github.io/skills/>（源码在独立仓库 `tlyssd/skills`）。
 
+## 两种引入方式
+
+| 方式 | 适合 | 怎么用 |
+|---|---|---|
+| **单文件演示页** `output/ai-ui-kit.html` | 直接预览、评审、演示 | 打开即看，17 个章节、18 行 API 表 |
+| **模块化 npm 包** `kit/` | 工程里按需引入 | `import 'aui-kit'` 或 `import 'aui-kit/src/aui-select.js'` |
+
 ## 特性
 
 - **18 个自定义元素**，全部原生 `customElements` + Shadow DOM，不依赖任何框架/库/构建工具
+- **模块化可选**：`kit/src/` 下每个组件一个独立 ES module，`shared.js` 收公共工具，`tokens.css` 收设计 token，可按需引入
 - **一套设计 token 换皮**：`--aui-page / --aui-surface / --aui-ink / --aui-muted / --aui-border / --accent / --aui-ok / --aui-warn / --aui-bad` 等，均带 `.dark` 深色值
 - **事件统一**：交互结果通过 `CustomEvent`（`bubbles`、`composed`）向外抛出，`event.detail` 携带结构化数据
 - **演示 + 规格一体**：每个组件都有可点的现场演示，页面包含 17 个章节、18 行 API 表
@@ -58,7 +66,23 @@ open output/ai-ui-kit.html
 </script>
 ```
 
-> 当前版本是单文件演示型实现，方便直接预览与评审；后续如需按需引入，可拆成每个组件独立的 ES module。
+> 单文件演示页可直接打开预览；工程里如需按需引入，使用 `kit/` 下的模块化版本（见上表）。
+
+## 模块化引入（kit/）
+
+```bash
+# 在工程里（本地或发布到 npm 后）
+import 'aui-kit';                        # 注册全部 18 个组件
+import 'aui-kit/src/aui-select.js';      # 或按需注册单个组件
+```
+
+```html
+<!-- 设计 token 需自行引入 -->
+<link rel="stylesheet" href="node_modules/aui-kit/src/tokens.css">
+<aui-select options='[{"label":"已上线","value":"live"}]'></aui-select>
+```
+
+`kit/` 目录本身是一个可发布的 npm 包（`package.json` 已就绪，`name: "aui-kit"`，`type: "module"`，`main: src/index.js`）。
 
 ## 设计 token
 
@@ -86,7 +110,14 @@ open output/ai-ui-kit.html
 .
 ├── index.html                  # GitHub Pages 入口（跳转到演示页）
 ├── output/
-│   └── ai-ui-kit.html          # AUI Kit：演示页 + 18 个组件 + API 文档
+│   └── ai-ui-kit.html          # 单文件演示页：17 个章节 + 18 个组件 + API 文档
+├── kit/                        # 模块化 npm 包
+│   ├── package.json            # name: aui-kit, type: module, main: src/index.js
+│   └── src/
+│       ├── index.js            # 统一导入并注册 18 个组件
+│       ├── shared.js           # 公共工具：escHtml / ICONS / pretty / hlJson 等
+│       ├── tokens.css          # 设计 token（明暗两套）
+│       └── aui-*.js            # 18 个组件，各自独立 ES module
 └── README.md
 ```
 

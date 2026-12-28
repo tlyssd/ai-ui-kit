@@ -1,0 +1,57 @@
+/* ============================================================
+   AUI Kit — Design Tokens
+   页面与组件共用；改这里就能换皮（明暗两套）
+   ============================================================ */
+:root {
+  color-scheme: light;
+--aui-page: #f2efe7;
+    --aui-surface: #fffdf8;
+    --aui-surface-2: #f7f4ec;
+    --aui-hover: #eeeae0;
+    --aui-tray: #ebe6da;
+    --aui-ink: #1b1a17;
+    --aui-muted: #57524a;
+    --aui-faint: #6f685a;
+    --aui-border: #e2dccf;
+    --aui-border-2: #cfc7b6;
+    --aui-code-bg: #faf7ef;
+    --aui-focus: #1b1a17;
+    --aui-ok: #3e7a52;
+    --aui-warn: #a86412;
+    --aui-bad: #b03a2c;
+    --aui-olive: #6f8a55;
+    --aui-ochre: #bf8a3c;
+    --aui-shadow: 0 1px 2px rgba(35, 25, 10, .05);
+    --aui-shadow-2: 0 14px 34px -18px rgba(35, 25, 10, .32), 0 2px 6px -2px rgba(35, 25, 10, .06);
+    --aui-ring: color-mix(in srgb, var(--accent) 18%, transparent);
+    --aui-font: "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --aui-mono: "SF Mono", ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace;
+    --aui-ease: cubic-bezier(.22, 1, .36, 1);
+    --accent: #c2410c;
+    --accent-soft: #f4e2d7;
+}
+html.dark, .dark {
+  color-scheme: dark;
+--aui-page: #131210;
+    --aui-surface: #1b1a17;
+    --aui-surface-2: #22201c;
+    --aui-hover: #262420;
+    --aui-tray: #1f1d19;
+    --aui-ink: #f3efe4;
+    --aui-muted: #b6b0a2;
+    --aui-faint: #948d7f;
+    --aui-border: #2e2b24;
+    --aui-border-2: #403c33;
+    --aui-code-bg: #181612;
+    --aui-focus: #f3efe4;
+    --aui-ok: #6cbf90;
+    --aui-warn: #e6a04c;
+    --aui-bad: #ef8a7c;
+    --aui-olive: #94b273;
+    --aui-ochre: #d8a35c;
+    --aui-shadow: 0 1px 2px rgba(0, 0, 0, .5);
+    --aui-shadow-2: 0 18px 40px -20px rgba(0, 0, 0, .7), 0 2px 8px -2px rgba(0, 0, 0, .4);
+    --aui-ring: color-mix(in srgb, var(--accent) 26%, transparent);
+    --accent: #f97316;
+    --accent-soft: #3a2013;
+}
