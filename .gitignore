@@ -1,7 +1,6 @@
 # 本地与第三方内容，不进仓库
 test-affectui/
 .workbuddy/
-skill-site/
 node_modules/
 .DS_Store
 
