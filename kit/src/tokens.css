@@ -4,17 +4,17 @@
    ============================================================ */
 :root {
   color-scheme: light;
---aui-page: #f2efe7;
-    --aui-surface: #fffdf8;
-    --aui-surface-2: #f7f4ec;
-    --aui-hover: #eeeae0;
-    --aui-tray: #ebe6da;
+--aui-page: #ffffff;
+    --aui-surface: #ffffff;
+    --aui-surface-2: #f6f6f7;
+    --aui-hover: #f2f2f3;
+    --aui-tray: #efeff1;
     --aui-ink: #1b1a17;
     --aui-muted: #57524a;
     --aui-faint: #6f685a;
-    --aui-border: #e2dccf;
-    --aui-border-2: #cfc7b6;
-    --aui-code-bg: #faf7ef;
+    --aui-border: #e3e3e5;
+    --aui-border-2: #d0d0d3;
+    --aui-code-bg: #f7f7f8;
     --aui-focus: #1b1a17;
     --aui-ok: #3e7a52;
     --aui-warn: #a86412;
