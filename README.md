@@ -4,7 +4,7 @@
 
 在线演示：<https://tlyssd.github.io/ai-ui-kit/output/ai-ui-kit.html>
 
-Skill 目录（子页）：<https://tlyssd.github.io/ai-ui-kit/skills/> ，目前上架 3 条已上线 + 4 条筹备中的方法论 Skill。`skills/index.html` 与 `output/skill-site.html` 内容相同，改完请注意同步两份。
+方法论 Skill 站点已独立成站：<https://tlyssd.github.io/skills/>（源码在独立仓库 `tlyssd/skills`）。
 
 ## 特性
 
@@ -85,11 +85,8 @@ open output/ai-ui-kit.html
 ```
 .
 ├── index.html                  # GitHub Pages 入口（跳转到演示页）
-├── skills/
-│   └── index.html              # Skill 子页（完整页面，线上地址 /skills/）
 ├── output/
-│   ├── ai-ui-kit.html          # AUI Kit：演示页 + 18 个组件 + API 文档
-│   └── skill-site.html         # Skill 目录（与 skills/index.html 相同）
+│   └── ai-ui-kit.html          # AUI Kit：演示页 + 18 个组件 + API 文档
 └── README.md
 ```
 
