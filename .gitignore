@@ -4,6 +4,7 @@ test-affectui/
 node_modules/
 .DS_Store
 
-# output 里只发布 AUI Kit
+# output 里只发布 AUI Kit 与 Skill 目录
 output/*
 !output/ai-ui-kit.html
+!output/skill-site.html

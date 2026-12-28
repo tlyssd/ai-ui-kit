@@ -2,7 +2,9 @@
 
 18 个 AI 对话场景专用的 Web Components 组件，**单文件、零依赖、无构建**，有完整演示页与 API 文档。面向的不是普通表单，而是一次 AI 任务从**输入 → 过程 → 结果 → 治理**里那些通用组件库不提供的交互元素。
 
-在线演示：<https://tlyssd.github.io/ai-ui-kit/output/ai-ui-kit.html>（开启 GitHub Pages 后生效，见下文）
+在线演示：<https://tlyssd.github.io/ai-ui-kit/output/ai-ui-kit.html>
+
+Skill 目录（子页）：<https://tlyssd.github.io/ai-ui-kit/skills/> → 跳到 `output/skill-site.html`，目前上架 3 条已上线 + 4 条筹备中的方法论 Skill。
 
 ## 特性
 
@@ -83,8 +85,11 @@ open output/ai-ui-kit.html
 ```
 .
 ├── index.html                  # GitHub Pages 入口（跳转到演示页）
+├── skills/
+│   └── index.html              # Skill 子页入口（带 hash 跳转到 output/skill-site.html）
 ├── output/
-│   └── ai-ui-kit.html          # 唯一发布文件：演示页 + 18 个组件 + API 文档
+│   ├── ai-ui-kit.html          # AUI Kit：演示页 + 18 个组件 + API 文档
+│   └── skill-site.html         # Skill 目录：方法论 Skill 展示 + 留资单页
 └── README.md
 ```
 

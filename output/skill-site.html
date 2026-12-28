@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>方法库 · Skill 目录</title>
+<meta name="description" content="把 B 端产品里最难对齐的判断，写成 AI 能执行、团队能验收的 Skill：数据口径治理、筛选器语义设计等。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23c2410c'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' font-weight='bold' text-anchor='middle' fill='%23fffdf8'%3ES%3C/text%3E%3C/svg%3E">
+<style>
+  /* ============================================================
+     Tokens（与 AUI Kit 同一套语言：暖纸底 / 宋体标题 / 朱红强调）
+     ============================================================ */
+  :root {
+    color-scheme: light;
+    --page: #f2efe7;
+    --surface: #fffdf8;
+    --surface-2: #f7f3ea;
+    --ink: #1b1a17;
+    --muted: #57524a;
+    --faint: #8a8478;
+    --border: #cfc7b6;
+    --hair: #e2dccf;
+    --accent: #c2410c;
+    --accent-ink: #fffdf8;
+    --ok: #3e7a52;
+    --warn: #a86412;
+    --serif: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", Georgia, "Times New Roman", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --maxw: 1120px;
+  }
+  html.dark {
+    color-scheme: dark;
+    --page: #131210;
+    --surface: #1b1a17;
+    --surface-2: #221f1b;
+    --ink: #f3efe4;
+    --muted: #b6b0a2;
+    --faint: #8d8779;
+    --border: #3a352c;
+    --hair: #2e2b24;
+    --accent: #f97316;
+    --accent-ink: #1b1a17;
+    --ok: #6cbf90;
+    --warn: #e6a04c;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font: 15.5px/1.75 var(--sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body.locked { overflow: hidden; }
+  a { color: inherit; }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 28px; }
+
+  /* ---------- 顶栏 ---------- */
+  .top { position: sticky; top: 0; z-index: 40; background: var(--page); border-bottom: 1px solid var(--hair); }
+  .top .wrap { display: flex; align-items: center; gap: 24px; height: 64px; }
+  .brand { font: 600 19px/1 var(--serif); letter-spacing: .01em; text-decoration: none; display: flex; align-items: baseline; gap: 9px; white-space: nowrap; }
+  .brand span { font: 400 11px/1 var(--mono); color: var(--muted); letter-spacing: .08em; text-transform: uppercase; }
+  .nav { display: flex; gap: 26px; margin-left: auto; }
+  .nav a { font-size: 13.5px; color: var(--muted); text-decoration: none; padding: 6px 0; border-bottom: 1px solid transparent; transition: color .15s, border-color .15s; }
+  .nav a:hover { color: var(--ink); border-color: var(--accent); }
+  .top-act { display: flex; align-items: center; gap: 10px; }
+  .btn-ghost { appearance: none; background: none; border: 1px solid var(--border); color: var(--muted); font: 12px/1 var(--mono); letter-spacing: .04em; padding: 8px 12px; border-radius: 999px; cursor: pointer; transition: color .15s, border-color .15s; }
+  .btn-ghost:hover { color: var(--ink); border-color: var(--ink); }
+  .cta { display: inline-flex; align-items: center; gap: 8px; background: var(--accent); color: var(--accent-ink); text-decoration: none; border: 0; padding: 10px 18px; border-radius: 999px; font: 600 13.5px/1.4 var(--sans); cursor: pointer; white-space: nowrap; transition: filter .15s; }
+  .cta:hover { filter: brightness(1.07); }
+  .cta:focus-visible, .btn-ghost:focus-visible, .link:focus-visible, summary:focus-visible, .srow:focus-visible, .fbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .cta:focus-visible { outline-color: var(--ink); }
+
+  /* ---------- 首屏 ---------- */
+  .hero { padding: 84px 0 76px; display: grid; grid-template-columns: minmax(0, 1.16fr) minmax(0, .84fr); gap: 64px; align-items: end; }
+  .eyebrow { font: 11px/1.4 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin: 0 0 22px; }
+  .hero h1 { font: 600 clamp(2.2rem, 5vw, 4rem)/1.18 var(--serif); letter-spacing: -.015em; margin: 0; }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .lead { font-size: 17px; line-height: 1.9; color: var(--muted); max-width: 33em; margin: 26px 0 0; }
+  .hero-act { display: flex; align-items: center; gap: 24px; margin-top: 36px; flex-wrap: wrap; }
+  .link { font-size: 14px; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--ink); padding-bottom: 2px; transition: color .15s, border-color .15s; }
+  .link:hover { color: var(--accent); border-color: var(--accent); }
+
+  .spec { border: 1px solid var(--border); background: var(--surface); padding: 22px 26px 12px; }
+  .spec-top { display: flex; justify-content: space-between; gap: 12px; font: 11px/1 var(--mono); letter-spacing: .12em; color: var(--muted); padding-bottom: 16px; border-bottom: 1px solid var(--hair); }
+  .spec-top b { color: var(--accent); font-weight: 400; }
+  .spec ol { list-style: none; margin: 0; padding: 0; }
+  .spec li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 10px; padding: 13px 0; border-bottom: 1px solid var(--hair); }
+  .spec li:last-child { border-bottom: 0; }
+  .spec i { font: 11px/1.9 var(--mono); color: var(--accent); font-style: normal; }
+  .spec b { display: block; font: 600 15px/1.45 var(--serif); }
+  .spec small { display: block; font-size: 12.5px; line-height: 1.6; color: var(--muted); margin-top: 1px; }
+
+  /* ---------- 通用区块 ---------- */
+  .sec { border-top: 1px solid var(--hair); padding: 72px 0; }
+  .sec-no { display: block; font: 11px/1 var(--mono); color: var(--accent); letter-spacing: .12em; margin-bottom: 14px; }
+  .sec h2 { font: 600 clamp(1.7rem, 3vw, 2.3rem)/1.2 var(--serif); margin: 0; letter-spacing: -.01em; }
+  .sec-note { color: var(--muted); font-size: 15px; max-width: 38em; margin: 14px 0 0; }
+
+  /* ---------- Skill 目录 ---------- */
+  .filters { display: flex; gap: 8px; margin: 30px 0 6px; flex-wrap: wrap; }
+  .fbtn { appearance: none; background: none; border: 1px solid var(--border); border-radius: 999px; padding: 7px 14px; font: 12px/1 var(--mono); letter-spacing: .04em; color: var(--muted); cursor: pointer; transition: color .15s, border-color .15s; }
+  .fbtn:hover { color: var(--ink); border-color: var(--ink); }
+  .fbtn[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--page); }
+
+  .skills { margin-top: 16px; border-top: 1px solid var(--ink); }
+  .srow { display: grid; grid-template-columns: 58px minmax(0, 1fr) auto 22px; gap: 18px; align-items: start; padding: 26px 2px; border-bottom: 1px solid var(--hair); text-decoration: none; transition: background .15s; }
+  .srow:hover { background: var(--surface-2); }
+  .sno { font: 11px/2 var(--mono); color: var(--accent); letter-spacing: .08em; }
+  .smain h3 { font: 600 1.42rem/1.35 var(--serif); margin: 0; letter-spacing: -.005em; }
+  .smain h3 em { font: 400 12px/1.4 var(--mono); color: var(--muted); font-style: normal; margin-left: 12px; letter-spacing: .02em; }
+  .smain p { margin: 8px 0 0; color: var(--muted); font-size: 14px; max-width: 48em; }
+  .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
+  .tags span { font: 11px/1 var(--mono); letter-spacing: .02em; color: var(--muted); border: 1px solid var(--hair); padding: 5px 8px; }
+  .sstate { font: 11px/2 var(--mono); letter-spacing: .06em; color: var(--ok); display: flex; gap: 7px; align-items: center; white-space: nowrap; padding-top: 4px; }
+  .sstate::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex: none; }
+  .sarrow { font: 16px/1 var(--mono); color: var(--muted); padding-top: 9px; transition: transform .15s, color .15s; }
+  .srow:hover .sarrow { transform: translateX(4px); color: var(--accent); }
+  .srow.soon { opacity: .85; }
+  .srow.soon .sstate { color: var(--faint); }
+  .srow.soon .smain h3 { color: var(--muted); }
+  .srow[hidden] { display: none; }
+
+  /* ---------- 交付方式 ---------- */
+  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px; margin-top: 46px; }
+  .step { border-top: 1px solid var(--ink); padding-top: 18px; }
+  .step i { font: 11px/1 var(--mono); color: var(--accent); font-style: normal; letter-spacing: .12em; }
+  .step h3 { font: 600 1.25rem/1.4 var(--serif); margin: 12px 0 0; }
+  .step p { color: var(--muted); font-size: 14.5px; margin: 10px 0 0; }
+  .kinds { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 42px; }
+  .kinds span { font-size: 12.5px; color: var(--muted); border: 1px solid var(--border); border-radius: 999px; padding: 6px 14px; }
+  .kinds-label { font: 11px/1 var(--mono); letter-spacing: .12em; color: var(--faint); margin: 0 0 12px; }
+
+  /* ---------- 留资 ---------- */
+  .contact { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 56px; align-items: start; }
+  .contact h2 { font: 600 clamp(1.8rem, 3.2vw, 2.5rem)/1.25 var(--serif); margin: 0; letter-spacing: -.01em; }
+  .contact-note { color: var(--muted); font-size: 15.5px; line-height: 1.9; max-width: 26em; margin: 20px 0 0; }
+  .mail { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 30px; padding-top: 22px; border-top: 1px solid var(--hair); }
+  .mail-k { font: 11px/1 var(--mono); letter-spacing: .12em; color: var(--faint); }
+  .mail a { font: 500 15px/1.4 var(--mono); color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--border); padding-bottom: 2px; }
+  .mail a:hover { color: var(--accent); border-color: var(--accent); }
+  .copy { appearance: none; background: none; border: 1px solid var(--border); border-radius: 999px; padding: 5px 11px; font: 11px/1 var(--mono); color: var(--muted); cursor: pointer; }
+  .copy:hover { color: var(--ink); border-color: var(--ink); }
+
+  .form { border: 1px solid var(--border); background: var(--surface); padding: 28px 28px 26px; }
+  .form-top { display: flex; justify-content: space-between; font: 11px/1 var(--mono); letter-spacing: .12em; color: var(--faint); border-bottom: 1px solid var(--hair); padding-bottom: 14px; margin-bottom: 22px; }
+  .formrow { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .field { margin-bottom: 20px; }
+  .field label { display: block; font: 11px/1 var(--mono); letter-spacing: .1em; color: var(--muted); margin-bottom: 8px; }
+  .field input, .field textarea { width: 100%; background: transparent; border: 0; border-bottom: 1px solid var(--border); padding: 6px 0 9px; font: 15px/1.65 var(--sans); color: var(--ink); border-radius: 0; outline: none; transition: border-color .15s; }
+  .field textarea { resize: vertical; min-height: 86px; }
+  .field input::placeholder, .field textarea::placeholder { color: var(--faint); }
+  .field input:focus, .field textarea:focus { border-color: var(--accent); }
+  .send { width: 100%; justify-content: center; padding: 12px 18px; margin-top: 4px; font-size: 14px; }
+  .status { font-size: 12.5px; line-height: 1.7; color: var(--muted); margin: 14px 0 0; min-height: 1.7em; }
+  .status b { color: var(--accent); font-weight: 500; }
+
+  /* ---------- FAQ ---------- */
+  .faq { margin-top: 38px; border-top: 1px solid var(--ink); max-width: 780px; }
+  details { border-bottom: 1px solid var(--hair); }
+  summary { list-style: none; cursor: pointer; padding: 19px 36px 19px 0; position: relative; font: 600 1.08rem/1.5 var(--serif); }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; position: absolute; right: 4px; top: 16px; font: 400 20px/1.4 var(--mono); color: var(--muted); }
+  details[open] summary::after { content: "−"; }
+  details p { margin: 0 0 20px; color: var(--muted); font-size: 14.5px; line-height: 1.85; max-width: 44em; padding-right: 36px; }
+
+  /* ---------- 页脚 ---------- */
+  .foot { border-top: 1px solid var(--hair); padding: 28px 0 44px; }
+  .foot .wrap { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; font: 11.5px/1.8 var(--mono); letter-spacing: .04em; color: var(--muted); }
+
+  /* ---------- 详情抽屉 ---------- */
+  .scrim { position: fixed; inset: 0; background: rgba(16, 14, 11, .46); opacity: 0; pointer-events: none; transition: opacity .22s; z-index: 55; }
+  .scrim.on { opacity: 1; pointer-events: auto; }
+  .sheet { position: fixed; top: 0; right: 0; bottom: 0; width: min(620px, 100%); background: var(--surface); border-left: 1px solid var(--border); z-index: 60; transform: translateX(103%); transition: transform .3s cubic-bezier(.22, .8, .24, 1), visibility .3s; overflow-y: auto; padding: 0 40px 56px; visibility: hidden; }
+  .sheet.on { transform: none; visibility: visible; }
+  .sheet-bar { position: sticky; top: 0; z-index: 2; background: var(--surface); display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 22px 0 14px; border-bottom: 1px solid var(--hair); }
+  .sheet-kicker { font: 11px/1.4 var(--mono); letter-spacing: .12em; color: var(--accent); }
+  .sheet-x { appearance: none; width: 34px; height: 34px; flex: none; border: 1px solid var(--border); border-radius: 50%; background: transparent; color: var(--ink); font: 18px/1 var(--mono); cursor: pointer; transition: border-color .15s, background .15s; }
+  .sheet-x:hover { border-color: var(--ink); background: var(--surface-2); }
+  .sheet h3 { font: 600 clamp(1.8rem, 3vw, 2.35rem)/1.25 var(--serif); margin: 28px 0 0; letter-spacing: -.01em; }
+  .sh-sub { font: 12.5px/1.6 var(--mono); color: var(--muted); margin: 10px 0 0; }
+  .sh-sec { padding: 20px 0 0; margin-top: 22px; border-top: 1px solid var(--hair); }
+  .sh-sec h4 { font: 11px/1 var(--mono); letter-spacing: .12em; color: var(--muted); margin: 0 0 12px; font-weight: 400; display: flex; gap: 10px; }
+  .sh-sec h4 b { color: var(--accent); font-weight: 400; }
+  .sh-sec p { margin: 0; font-size: 14.5px; line-height: 1.88; }
+  .sh-sec ul { margin: 0; padding: 0; list-style: none; }
+  .sh-sec li { position: relative; padding: 5px 0 5px 18px; font-size: 14.5px; line-height: 1.75; }
+  .sh-sec li::before { content: "–"; position: absolute; left: 0; top: 5px; color: var(--accent); }
+  .sh-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .sh-chips span { font-size: 12.5px; line-height: 1.4; border: 1px solid var(--border); border-radius: 999px; padding: 6px 12px; color: var(--muted); }
+  .sh-price { border-left: 2px solid var(--accent); padding: 3px 0 3px 15px; }
+  .sh-soon { margin-top: 26px; padding: 18px 20px; border: 1px dashed var(--border); color: var(--muted); font-size: 14.5px; line-height: 1.85; }
+  .sh-cta { margin-top: 26px; }
+
+  /* ---------- 响应式 ---------- */
+  @media (max-width: 960px) {
+    .hero { grid-template-columns: 1fr; gap: 44px; padding: 60px 0 56px; align-items: start; }
+    .spec { max-width: 560px; }
+    .contact { grid-template-columns: 1fr; gap: 36px; }
+    .steps { grid-template-columns: 1fr; gap: 30px; }
+  }
+  @media (max-width: 760px) {
+    .wrap { padding: 0 20px; }
+    .nav { display: none; }
+    .top .wrap { gap: 12px; height: 58px; }
+    .top-act { margin-left: auto; }
+    .brand { font-size: 17px; }
+    .brand span { display: none; }
+    .sec { padding: 54px 0; }
+    .srow { grid-template-columns: 32px minmax(0, 1fr) auto; gap: 10px; padding: 20px 0; }
+    .sarrow { display: none; }
+    .smain h3 { font-size: 1.24rem; }
+    .smain h3 em { display: block; margin: 6px 0 0; }
+    .smain p { font-size: 13.5px; }
+    .sstate { padding-top: 6px; }
+    .formrow { grid-template-columns: 1fr; gap: 0; }
+    .form { padding: 22px 20px 22px; }
+    .sheet { padding: 0 22px 44px; }
+    .sheet-bar { padding: 16px 0 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  }
+</style>
+</head>
+<body id="top">
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">方法库<span>Skill 目录</span></a>
+    <nav class="nav" aria-label="主导航">
+      <a href="#skills">Skill</a>
+      <a href="#flow">交付方式</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+    <div class="top-act">
+      <button class="btn-ghost" id="theme" type="button" aria-label="切换深色模式">深色</button>
+      <a class="cta" href="#contact">说需求</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ============ 首屏 ============ -->
+  <section class="hero wrap" aria-labelledby="heroTitle">
+    <div>
+      <p class="eyebrow">B 端产品 · 方法论 Skill</p>
+      <h1 id="heroTitle">把难对齐的判断，<br>写成<em>AI 能执行</em>、<br>团队能验收的 Skill。</h1>
+      <p class="lead">口径该怎么定、筛选该怎么判，这些事没有标准答案，但有明确的对错。我把做过一遍的判断整理成规范、矩阵和用例——能照着做，也能照着查。</p>
+      <div class="hero-act">
+        <a class="cta" href="#skills">查看 Skill 目录</a>
+        <a class="link" href="#contact">直接说我的场景</a>
+      </div>
+    </div>
+
+    <aside class="spec" aria-label="一份 Skill 的结构">
+      <div class="spec-top"><span>一份 Skill 里有什么</span><b>SPEC</b></div>
+      <ol>
+        <li><i>01</i><div><b>为什么值钱</b><small>哪类争议、少花多少返工</small></div></li>
+        <li><i>02</i><div><b>谁付费</b><small>哪些团队真的会买</small></div></li>
+        <li><i>03</i><div><b>交付什么</b><small>规范 / 矩阵 / 用例 / 原型</small></div></li>
+        <li><i>04</i><div><b>AI 怎么用</b><small>可读规则与拦截点</small></div></li>
+        <li><i>05</i><div><b>边界在哪</b><small>什么不接、什么先定</small></div></li>
+      </ol>
+    </aside>
+  </section>
+
+  <!-- ============ Skill 目录 ============ -->
+  <section class="sec" id="skills" aria-labelledby="skillsTitle">
+    <div class="wrap">
+      <span class="sec-no">01 / INDEX</span>
+      <h2 id="skillsTitle">Skill 目录</h2>
+      <p class="sec-note">每条都按上面五行写。点开看交付物、适用边界与参考报价；筹备中的可以先留需求。</p>
+
+      <div class="filters" role="group" aria-label="筛选 Skill">
+        <button class="fbtn" type="button" data-filter="all" data-label="全部" aria-pressed="true">全部</button>
+        <button class="fbtn" type="button" data-filter="live" data-label="已上线" aria-pressed="false">已上线</button>
+        <button class="fbtn" type="button" data-filter="soon" data-label="筹备中" aria-pressed="false">筹备中</button>
+      </div>
+
+      <div class="skills" id="skillList"></div>
+    </div>
+  </section>
+
+  <!-- ============ 交付方式 ============ -->
+  <section class="sec" id="flow" aria-labelledby="flowTitle">
+    <div class="wrap">
+      <span class="sec-no">02 / HOW</span>
+      <h2 id="flowTitle">怎么合作</h2>
+      <p class="sec-note">不卖概念，先确认场景配不配，再谈范围和交付物。</p>
+
+      <div class="steps">
+        <div class="step">
+          <i>STEP 01</i>
+          <h3>对齐边界</h3>
+          <p>先聊清你的产品、卡住的争议、已有的规范。不适合我会直接说，不硬接；能做的，会把边界和前提写清楚。</p>
+        </div>
+        <div class="step">
+          <i>STEP 02</i>
+          <h3>选交付物</h3>
+          <p>规范、规则矩阵、测试用例或原型模块，按范围报价。先给样例或提纲，确认方向再开始，避免做完才发现对不上。</p>
+        </div>
+        <div class="step">
+          <i>STEP 03</i>
+          <h3>落地验收</h3>
+          <p>交付文档，外加 AI 可读文件（Markdown / JSON）。团队照着能检查，AI 能照着拦截或生成；验收以清单逐条过。</p>
+        </div>
+      </div>
+
+      <p class="kinds-label" style="margin-top:48px">常见交付形态</p>
+      <div class="kinds">
+        <span>规范文档</span>
+        <span>规则矩阵</span>
+        <span>测试用例</span>
+        <span>评审卡点清单</span>
+        <span>原型模块</span>
+        <span>AI 可读 data contract</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 留资 ============ -->
+  <section class="sec" id="contact" aria-labelledby="contactTitle">
+    <div class="wrap contact">
+      <div>
+        <span class="sec-no">03 / CONTACT</span>
+        <h2 id="contactTitle">说说你要解决的问题</h2>
+        <p class="contact-note">写清楚三件事会快很多：你的产品是什么、现在卡在哪类争议、希望拿到哪种交付物。工作日内 24 小时回复。</p>
+        <div class="mail">
+          <span class="mail-k">EMAIL</span>
+          <a id="mailLink" href="mailto:hello@example.com">hello@example.com</a>
+          <button class="copy" id="copyMail" type="button">复制</button>
+        </div>
+      </div>
+
+      <form class="form" id="contactForm" novalidate>
+        <div class="form-top"><span>需求简述</span><span>3 分钟</span></div>
+        <div class="formrow">
+          <div class="field">
+            <label for="fName">称呼</label>
+            <input id="fName" name="name" type="text" autocomplete="name" placeholder="怎么称呼你" required>
+          </div>
+          <div class="field">
+            <label for="fContact">邮箱或微信</label>
+            <input id="fContact" name="contact" type="text" placeholder="方便回复的联系方式" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="fProduct">你的产品 / 场景</label>
+          <input id="fProduct" name="product" type="text" placeholder="比如：财税 SaaS 的客户筛选页">
+        </div>
+        <div class="field">
+          <label for="fProblem">想解决什么</label>
+          <textarea id="fProblem" name="problem" placeholder="现在卡在哪：哪类口径争议 / 哪个筛选 case / 想要规范还是模块…" required></textarea>
+        </div>
+        <button class="cta send" type="submit">生成咨询邮件 →</button>
+        <p class="status" id="formStatus" aria-live="polite">提交后会打开邮件客户端，发到 <span id="mailInline">hello@example.com</span>；没弹出时内容会自动复制，可手动粘贴发送。</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="sec" id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <span class="sec-no">04 / FAQ</span>
+      <h2 id="faqTitle">常见问题</h2>
+
+      <div class="faq">
+        <details>
+          <summary>这些 Skill 是软件还是文档？</summary>
+          <p>是方法与可执行的文件：规范、规则矩阵、测试用例，外加 AI 可直接读取的 Markdown / JSON 契约。不是 SaaS，也不需要部署。</p>
+        </details>
+        <details>
+          <summary>只想要模板，不想要定制？</summary>
+          <p>可以。轻量模板会逐步单独放出，价格更低；目前可以先留资，模板上线时通知你，也可以直接按你的场景定制。</p>
+        </details>
+        <details>
+          <summary>多久能交付？</summary>
+          <p>单份规范通常 3–7 个工作日；涉及评审、多轮对齐或原型模块的项目按范围另算，会在确认范围时给出时间表。</p>
+        </details>
+        <details>
+          <summary>保密怎么处理？</summary>
+          <p>不接触生产数据；涉及内部规范或需求文档时，可先签 NDA 再开始。交付物默认只交付给你方团队，不署名外传。</p>
+        </details>
+        <details>
+          <summary>怎么收费？</summary>
+          <p>按范围评估，参考区间写在每条 Skill 详情里。先确认交付物与边界，再给具体报价；不按小时计费。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>© 2026 方法库 · Skill 目录</span>
+    <span>静态单页 · 无依赖 · v0.1</span>
+  </div>
+</footer>
+
+<!-- 详情抽屉 -->
+<div class="scrim" id="scrim" aria-hidden="true"></div>
+<aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" aria-hidden="true">
+  <div class="sheet-bar">
+    <span class="sheet-kicker" id="sheetKicker"></span>
+    <button class="sheet-x" id="sheetClose" type="button" aria-label="关闭详情">×</button>
+  </div>
+  <div id="sheetBody"></div>
+</aside>
+
+<script>
+(() => {
+  'use strict';
+
+  /* ============================================================
+     1) 联系方式（上线前替换成你的真实邮箱）
+     ============================================================ */
+  const CONTACT_EMAIL = 'hello@example.com'; // TODO: 换成你的邮箱
+
+  /* ============================================================
+     2) Skill 数据 —— 新增一条 = 这里加一个对象
+        status: 'live' 已上线 | 'soon' 筹备中
+     ============================================================ */
+  const SKILLS = [
+    {
+      id: 'data-caliber',
+      no: '01',
+      status: 'live',
+      cat: '数据口径',
+      title: '数据口径治理',
+      sub: '原始 / 字典 / 关联 / 计算四类字段',
+      summary: '把字段分层落成规范，给团队装一份“数据合同”，砍掉因口径争议产生的无限返工。',
+      tags: ['数据商', '财税 SaaS', '对公风控', 'BI 中台'],
+      value: '企业信息产品最贵的隐性成本不是研发，是口径争议——业务一套说法、研发一套、客户投诉第三套。把字段分层落成规范，等于给团队装了“数据合同”，直接砍掉无限返工。多数 PM 只会画页面，不会定口径，这就是分水岭。',
+      buyers: ['企查查 / 天眼查 / 启信宝类数据商', '财税 SaaS', '银行对公风控', 'BI 与数据中台厂商', '数据治理咨询线'],
+      deliverables: [
+        '四类字段的分层规范：原始 / 字典 / 关联 / 计算',
+        '空值语义、未披露与异常路径的判定规则',
+        'AI 可读的 data contract 文件（Markdown / JSON）',
+        '需求评审卡点：新需求违反口径时如何拦截'
+      ],
+      ai: '把规范做成 AI 可读的 data contract，让 AI 自动拦截违反口径的新需求；对外可接“数据字典 / 口径规范代写”与“数据口径体检”。',
+      boundary: [
+        '口径由业务拍板，我负责把它写成不打架、可执行的版本',
+        '不接触生产数据，只审规范、需求与字段定义',
+        '组织层面“谁拍板”的变革不在交付范围'
+      ],
+      price: '规范代写 2–5k / 份起；数据口径体检按范围评估。'
+    },
+    {
+      id: 'filter-semantics',
+      no: '02',
+      status: 'live',
+      cat: '交互语义',
+      title: '筛选器语义设计',
+      sub: '同维 OR / 异维 AND / 区间排除未披露 / min-max 拦截',
+      summary: '把用户脑子里的筛选条件，精确翻成查询语义，连“未披露该不该被筛出来”这种反直觉 case 一起定掉。',
+      tags: ['垂直平台', '电商中台', 'BI 自助分析', 'SaaS 高级筛选'],
+      value: '所有 B 端筛选器都在这翻车。能把用户脑子里的条件精确翻成查询语义，还能处理“未披露该不该被筛出来”这种反直觉 case，是高级 PM 的标志。',
+      buyers: ['招聘 / 房产 / 汽车垂直平台', '电商中台', 'BI 自助分析', '任何带高级筛选的 SaaS'],
+      deliverables: [
+        '筛选规则矩阵：同维 OR / 异维 AND / 区间排除未披露 / min-max 拦截',
+        '测试用例集：条件组合 → 期望结果 → 空结果归因',
+        '筛选器原型模块与状态设计（空结果、重置、链接共享）',
+        'NL2Filter 边界规则与验收用例'
+      ],
+      ai: '做“筛选需求 → 规则矩阵 → 测试用例”的 AI 模板；为 NL2Filter 功能提供边界规则与验收支持。',
+      boundary: [
+        '未披露默认排不排除，先定规则再谈实现',
+        '不替你做数据层查询优化',
+        '结果条数按规则逐条对，不接受“大概齐”'
+      ],
+      price: '按模块报价；评测集 / 规则矩阵按份评估。'
+    },
+    {
+      id: 'human-ai-division',
+      no: '03',
+      status: 'live',
+      cat: '协作方式',
+      title: '人机分工 SOP',
+      sub: '哪些归我判断 · 哪些交给 AI 执行',
+      summary: '把判断权怎么分写清楚，等于定义了团队的 AI 工作方式——不再随机用 AI。',
+      tags: ['企业培训', 'AI 转型', '内容团队', '创业公司'],
+      value: '多数人和 AI 协作是随机用。你能写清判断权怎么分，等于定义了团队的 AI 工作方式。企业 AI 培训市场大，但真正落地过的人少。',
+      buyers: ['企业培训 / AI 转型咨询', '内容团队', '创业公司', '需要内训与工作坊的团队'],
+      deliverables: [
+        '人机分工清单：哪些必须人判断、哪些交给 AI、哪些必须人复核',
+        '按岗位 / 流程的 SOP 与卡点：输入、产出、验收标准',
+        'AI 协作 SOP 模板与课程材料',
+        '半天企业工作坊：讲解 + 现场演练 + 复盘'
+      ],
+      ai: '把 SOP 做成模板 / 课程与半天工作坊；内容账号本身就是获客入口——20+ 次商单、8000+ 元已验证这条通路。',
+      boundary: [
+        '先定“谁对结果负责”，再分执行权；AI 不背判断的锅',
+        '不承诺“用了 AI 一定提效”，只对流程与分工可执行负责',
+        '工作坊需提前给到真实业务场景，泛泛的“AI 通识课”不接'
+      ],
+      price: 'SOP 模板 / 课程按份评估；半天企业工作坊按场报价。'
+    },
+    {
+      id: 'null-not-zero',
+      no: '04',
+      status: 'soon',
+      cat: '数据口径',
+      title: '空值 ≠ 0',
+      sub: '未披露与异常路径的判定',
+      summary: '空值、零、未披露、无风险是四件事。这一条在写：判定树、字段文案与测试用例。',
+      tags: ['数据商', '风控', '数据治理']
+    },
+    {
+      id: 'auth-state-machine',
+      no: '05',
+      status: 'soon',
+      cat: '交互流程',
+      title: '授权状态机与异常路径',
+      sub: '申请 / 授权 / 过期 / 撤回',
+      summary: '从申请到撤回，把正常路径之外的每一格补上，异常路径不再靠口口相传。',
+      tags: ['平台产品', '权限体系', '流程设计']
+    },
+    {
+      id: 'rag-workbench',
+      no: '06',
+      status: 'soon',
+      cat: 'AI 产品',
+      title: 'AI 设计系统 RAG 工作台',
+      sub: 'Prompt 模板 · 意图分类 · BadCase 归因',
+      summary: '准确率提升 30% 的过程拆解：怎么评、错在哪、改了哪一条。',
+      tags: ['AI 产品', 'RAG', '设计系统']
+    },
+    {
+      id: 'b-end-prototype-sop',
+      no: '07',
+      status: 'soon',
+      cat: '交付流程',
+      title: 'B 端原型交付 SOP',
+      sub: '走查清单 · 验收标准 · 交付节奏',
+      summary: '从需求到验收，原型不走样靠的不是细心，是清单和验收标准。',
+      tags: ['B 端原型', '交付', '验收']
+    }
+  ];
+
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+
+  /* ============================================================
+     3) 主题切换
+     ============================================================ */
+  const themeBtn = $('#theme');
+  const root = document.documentElement;
+  try { if (localStorage.getItem('skill-site-theme') === 'dark') root.classList.add('dark'); } catch (e) {}
+  const syncTheme = () => { themeBtn.textContent = root.classList.contains('dark') ? '浅色' : '深色'; };
+  themeBtn.addEventListener('click', () => {
+    root.classList.toggle('dark');
+    try { localStorage.setItem('skill-site-theme', root.classList.contains('dark') ? 'dark' : 'light'); } catch (e) {}
+    syncTheme();
+  });
+  syncTheme();
+
+  /* ============================================================
+     4) 渲染 Skill 列表
+     ============================================================ */
+  const list = $('#skillList');
+  list.innerHTML = SKILLS.map((s) => `
+    <a class="srow${s.status === 'soon' ? ' soon' : ''}" href="#skill/${s.id}" data-status="${s.status}" data-id="${s.id}">
+      <span class="sno">${s.no}</span>
+      <div class="smain">
+        <h3>${s.title}<em>${s.sub}</em></h3>
+        <p>${s.summary}</p>
+        ${s.tags ? `<div class="tags">${s.tags.map((t) => `<span>${t}</span>`).join('')}</div>` : ''}
+      </div>
+      <span class="sstate">${s.status === 'live' ? '已上线' : '筹备中'}</span>
+      <span class="sarrow" aria-hidden="true">→</span>
+    </a>
+  `).join('');
+
+  $$('.fbtn').forEach((btn) => {
+    const f = btn.dataset.filter;
+    const n = SKILLS.filter((s) => f === 'all' || s.status === f).length;
+    btn.textContent = `${btn.dataset.label} ${n}`;
+    btn.addEventListener('click', () => {
+      $$('.fbtn').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      const f = btn.dataset.filter;
+      $$('.srow', list).forEach((row) => {
+        row.hidden = !(f === 'all' || row.dataset.status === f);
+      });
+    });
+  });
+
+  /* ============================================================
+     5) 详情抽屉（hash 路由：#skill/<id>）
+     ============================================================ */
+  const sheet = $('#sheet');
+  const scrim = $('#scrim');
+  const sheetBody = $('#sheetBody');
+  const sheetKicker = $('#sheetKicker');
+  const sheetClose = $('#sheetClose');
+  let lastFocus = null;
+
+  function renderSheet(s) {
+    sheetKicker.textContent = `SKILL ${s.no} · ${s.cat}${s.status === 'soon' ? ' · 筹备中' : ''}`;
+    if (s.status === 'soon') {
+      sheetBody.innerHTML = `
+        <h3 id="sheetTitle">${s.title}</h3>
+        <p class="sh-sub">${s.sub}</p>
+        <div class="sh-soon">${s.summary}</div>
+        <p class="sh-soon" style="border-style:solid">可以先看已上线的几条，或者直接告诉我你的场景——如果问的人多，这条就提前写。</p>
+        <a class="cta sh-cta" href="#contact">先聊我的场景 →</a>
+      `;
+      return;
+    }
+    sheetBody.innerHTML = `
+      <h3 id="sheetTitle">${s.title}</h3>
+      <p class="sh-sub">${s.sub}</p>
+      <section class="sh-sec">
+        <h4><b>01</b> 为什么值钱</h4>
+        <p>${s.value}</p>
+      </section>
+      <section class="sh-sec">
+        <h4><b>02</b> 谁付费</h4>
+        <div class="sh-chips">${s.buyers.map((x) => `<span>${x}</span>`).join('')}</div>
+      </section>
+      <section class="sh-sec">
+        <h4><b>03</b> 交付什么</h4>
+        <ul>${s.deliverables.map((x) => `<li>${x}</li>`).join('')}</ul>
+      </section>
+      <section class="sh-sec">
+        <h4><b>04</b> AI 怎么用</h4>
+        <p>${s.ai}</p>
+      </section>
+      <section class="sh-sec">
+        <h4><b>05</b> 边界</h4>
+        <ul>${s.boundary.map((x) => `<li>${x}</li>`).join('')}</ul>
+      </section>
+      <section class="sh-sec">
+        <h4><b>06</b> 参考报价</h4>
+        <p class="sh-price">${s.price}</p>
+      </section>
+      <a class="cta sh-cta" href="#contact">带着场景来聊 →</a>
+    `;
+  }
+
+  function openSheet(id) {
+    const s = SKILLS.find((x) => x.id === id);
+    if (!s) return;
+    if (!sheet.classList.contains('on')) lastFocus = document.activeElement;
+    renderSheet(s);
+    sheet.scrollTop = 0;
+    sheet.classList.add('on');
+    scrim.classList.add('on');
+    sheet.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('locked');
+    sheetClose.focus();
+  }
+
+  function closeSheet() {
+    if (!sheet.classList.contains('on')) return;
+    sheet.classList.remove('on');
+    scrim.classList.remove('on');
+    sheet.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('locked');
+    if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+    lastFocus = null;
+  }
+
+  function dismiss() {
+    if (/^#skill\//.test(location.hash)) {
+      history.replaceState(null, '', '#skills');
+    }
+    closeSheet();
+  }
+
+  function syncFromHash() {
+    const m = location.hash.match(/^#skill\/([a-z0-9-]+)$/i);
+    if (m) openSheet(m[1]);
+    else closeSheet();
+  }
+
+  window.addEventListener('hashchange', syncFromHash);
+  sheetClose.addEventListener('click', dismiss);
+  scrim.addEventListener('click', dismiss);
+
+  document.addEventListener('keydown', (e) => {
+    if (!sheet.classList.contains('on')) return;
+    if (e.key === 'Escape') { e.preventDefault(); dismiss(); return; }
+    if (e.key === 'Tab') {
+      const focusables = $$('a[href], button, input, textarea, [tabindex]:not([tabindex="-1"])', sheet)
+        .filter((el) => !el.disabled && el.offsetParent !== null);
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      const active = document.activeElement;
+      if (e.shiftKey && (active === first || active === sheetClose)) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && active === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+
+  syncFromHash();
+
+  /* ============================================================
+     6) 联系方式与留资表单
+     ============================================================ */
+  const mailLink = $('#mailLink');
+  mailLink.href = 'mailto:' + CONTACT_EMAIL;
+  mailLink.textContent = CONTACT_EMAIL;
+  $('#mailInline').textContent = CONTACT_EMAIL;
+
+  const copyBtn = $('#copyMail');
+  copyBtn.addEventListener('click', () => {
+    const done = () => {
+      copyBtn.textContent = '已复制';
+      setTimeout(() => { copyBtn.textContent = '复制'; }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(CONTACT_EMAIL).then(done).catch(done);
+    } else {
+      done();
+    }
+  });
+
+  const form = $('#contactForm');
+  const status = $('#formStatus');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    const fd = new FormData(form);
+    const name = String(fd.get('name') || '').trim();
+    const contact = String(fd.get('contact') || '').trim();
+    const product = String(fd.get('product') || '').trim();
+    const problem = String(fd.get('problem') || '').trim();
+    const subject = `Skill 咨询：${name}`;
+    const body = [
+      `称呼：${name}`,
+      `联系方式：${contact}`,
+      `产品 / 场景：${product || '（未填）'}`,
+      '',
+      '想解决的问题：',
+      problem,
+      '',
+      '（来自 Skill 目录页面）'
+    ].join('\n');
+    const full = `收件人：${CONTACT_EMAIL}\n主题：${subject}\n\n${body}`;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(full).catch(() => {});
+    } catch (err) {}
+    status.innerHTML = `已尝试打开邮件客户端；如果没弹出，内容已复制，请直接发到 <b>${CONTACT_EMAIL}</b>。`;
+    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
+})();
+</script>
+</body>
+</html>
